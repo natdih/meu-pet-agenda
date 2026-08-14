@@ -30,6 +30,18 @@ MVP para gestão de agendamentos do **Pet Shop Estrela**, desenvolvido para prá
 - Usuário: `estrela`
 - Senha: `123456`
 
+## Documentação da API
+
+A API está documentada com Swagger (OpenAPI 3.0.3) e pode ser acessada em:
+
+- **Swagger UI**: `http://localhost:3000/api-docs`
+- **Especificação JSON**: `http://localhost:3000/api-docs.json`
+
+### Endpoints principais
+
+- **Autenticação**: `POST /api/login`, `POST /api/logout`, `GET /api/session`
+- **Agendamentos**: `GET /api/agendamentos`, `POST /api/agendamentos`, `PUT /api/agendamentos/:id`, `DELETE /api/agendamentos/:id`
+
 ## Estrutura
 
 - `backend/`: servidor Express e inicialização do banco SQLite.
