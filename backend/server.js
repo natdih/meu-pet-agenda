@@ -1,7 +1,9 @@
 const express = require('express');
 const session = require('express-session');
+const swaggerUi = require('swagger-ui-express');
 const path = require('path');
 const db = require('./database');
+const swaggerDocument = require('./swagger');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -10,6 +12,8 @@ const STATUS_VALIDOS = ['Agendado', 'Em atendimento', 'Finalizado', 'Cancelado']
 
 app.use(express.json());
 app.use(session({ secret: 'meupet-agenda-sessao', resave: false, saveUninitialized: false, cookie: { maxAge: 8 * 60 * 60 * 1000 } }));
+app.get('/api-docs.json', (req, res) => res.json(swaggerDocument));
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 app.use(express.static(path.join(__dirname, '..', 'frontend')));
 
 function requiresAuth(req, res, next) {
